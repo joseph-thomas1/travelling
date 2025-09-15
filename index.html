@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hike It</title>
+
+  <!-- tailwind -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.3.0/flowbite.min.js"></script>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="icon" href="./images/icon.png" type="image/png">
+</head>
+
+<body>
+  <!-- navbar -->
+
+
+
+  <nav class="bg-transparent backdrop-blur-md fixed w-full top-0 left-0 z-50">
+    <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-1">
+      <!-- Logo -->
+      <a href="" class="flex items-center space-x-3 rtl:space-x-reverse">
+        <img src="./images/icon.png" class="h-15" alt="logo" />
+        <span class="self-center text-2xl font-bold whitespace-nowrap text-black text-shadow-lg/15 ">Hike It</span>
+      </a>
+
+      <!-- Right Side -->
+      <div class="flex md:order-2">
+        <!-- Mobile Search Button -->
+        <button type="button" data-collapse-toggle="navbar-search" aria-controls="navbar-search" aria-expanded="false"
+          class="md:hidden text-black hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 rounded-lg text-sm p-2.5 me-1">
+          <svg class="w-5 h-5" aria-hidden="true" fill="none" viewBox="0 0 20 20">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+          </svg>
+          <span class="sr-only">Search</span>
+        </button>
+
+        <!-- Desktop Search -->
+        <div class="relative hidden md:block">
+          <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+            <svg class="w-4 h-4 text-gray-500" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none"
+              viewBox="0 0 20 20">
+              <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="m19 19-4-4m0-7A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" />
+            </svg>
+          </div>
+          <input type="text" id="search-navbar"
+            class="block w-full p-2 ps-10 text-sm text-black border border-gray-300 rounded-lg bg-white/50 focus:ring-blue-500 focus:border-blue-500"
+            placeholder="Search...">
+        </div>
+
+        <!-- Hamburger Menu -->
+        <button data-collapse-toggle="navbar-search" type="button"
+          class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-black rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200"
+          aria-controls="navbar-search" aria-expanded="false">
+          <span class="sr-only">Open main menu</span>
+          <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M1 1h15M1 7h15M1 13h15" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Navbar Links -->
+      <div class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1" id="navbar-search">
+        <ul
+          class="flex flex-col p-4 md:p-0 mt-4 font-semibold border border-gray-100 rounded-lg bg-white/70 shadow-xl md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0 md:bg-transparent backdrop-blur-md">
+          <li>
+            <a href="#home"
+               class="group block py-2 px-3 text-black rounded-md md:p-0 text-shadow-lg/20 transition-all duration-500 hover:bg-gradient-to-r hover:from-blue-300 hover:to-blue-200 hover:text-white hover:scale-110 md:hover:bg-transparent md:hover:text-blue-700 md:hover:scale-110 relative overflow-hidden shadow-md hover:shadow-2xl">
+              <span class="relative z-10 font-bold tracking-wide">Home</span>
+              <span class="absolute inset-0 bg-blue-400 opacity-0 group-hover:opacity-30 blur-sm transition-all duration-500"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#blog"
+               class="group block py-2 px-3 text-black rounded-md transition-all duration-500 hover:bg-gradient-to-r hover:from-pink-200 hover:to-pink-200 hover:text-white hover:scale-110 md:hover:bg-transparent md:hover:text-pink-700 md:hover:scale-110 md:p-0 text-shadow-lg/20 relative overflow-hidden shadow-md hover:shadow-2xl">
+              <span class="relative z-10 font-bold tracking-wide">Blog</span>
+              <span class="absolute inset-0 bg-pink-400 opacity-0 group-hover:opacity-30 blur-sm transition-all duration-500"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#destinations-list"
+               class="group block py-2 px-3 text-black rounded-md transition-all duration-500 hover:bg-gradient-to-r hover:from-green-200 hover:to-green-200 hover:text-white hover:scale-110 md:hover:bg-transparent md:hover:text-green-700 md:hover:scale-110 md:p-0 text-shadow-lg/20 relative overflow-hidden shadow-md hover:shadow-2xl">
+              <span class="relative z-10 font-bold tracking-wide">Destination</span>
+              <span class="absolute inset-0 bg-green-400 opacity-0 group-hover:opacity-30 blur-sm transition-all duration-500"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#about"
+               class="group block py-2 px-3 text-black rounded-md transition-all duration-500 hover:bg-gradient-to-r hover:from-yellow-200 hover:to-yellow-200 hover:text-yellow-900 hover:scale-110 md:hover:bg-transparent md:hover:text-yellow-700 md:hover:scale-110 md:p-0 text-shadow-lg/20 relative overflow-hidden shadow-md hover:shadow-2xl">
+              <span class="relative z-10 font-bold tracking-wide">About</span>
+              <span class="absolute inset-0 bg-yellow-200 opacity-0 group-hover:opacity-40 blur-sm transition-all duration-500"></span>
+            </a>
+          </li>
+          <li>
+            <a href="#contact"
+               class="group block py-2 px-3 text-black rounded-md transition-all duration-500 hover:bg-gradient-to-r hover:from-purple-200 hover:to-purple-200 hover:text-white hover:scale-110 md:hover:bg-transparent md:hover:text-purple-700 md:hover:scale-110 md:p-0 text-shadow-lg/20 relative overflow-hidden shadow-md hover:shadow-2xl">
+              <span class="relative z-10 font-bold tracking-wide">Contact</span>
+              <span class="absolute inset-0 bg-purple-400 opacity-0 group-hover:opacity-30 blur-sm transition-all duration-500"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <!-- background -->
+  <main id="home">
+    <div
+      class="relative h-140 w-full bg-fixed bg-center bg-cover overflow-hidden flex items-center justify-center"
+      style="background-image: linear-gradient(rgba(30,41,59,0.45),rgba(0,0,0,0.25)), url('https://getwallpapers.com/wallpaper/full/c/6/f/150855.jpg');"
+    >
+      <!-- Parallax overlay for extra effect -->
+      <div id="parallax-overlay" class="absolute inset-0 pointer-events-none z-10"></div>
+      <div class="relative z-20 flex flex-col items-center w-full">
+        <h1
+          id="hero-title"
+          class="text-5xl md:text-7xl font-extrabold text-white drop-shadow-2xl text-center tracking-tight leading-tight will-change-transform"
+          style="text-shadow: 0 8px 32px rgba(0,0,0,0.25);"
+        >
+          <span class="block bg-gradient-to-r from-blue-200 via-green-300 to-yellow-200 bg-clip-text text-transparent animate-gradient shadow-2xl">
+            Nothing Beats a jet2 holiday
+          </span>
+        </h1>
+        <p
+          id="hero-sub"
+          class="mt-6 text-xl md:text-2xl font-medium text-white/80 max-w-2xl mx-auto text-center drop-shadow-lg will-change-transform"
+        >
+          Discover breathtaking destinations, unique adventures, and unforgettable memories. Start your journey with us!
+        </p>
+        <a
+          href="#destination"
+          class="mt-10 px-8 py-4 rounded-full text-shadow-lg bg-gradient-to-r from-green-300 to-blue-300 text-white font-bold text-lg shadow-2xl hover:scale-105 hover:from-blue-200 hover:to-green-300 transition-all duration-300"
+        >
+          Explore Destinations
+        </a>
+      </div>
+    </div>
+    <style>
+      @keyframes gradient-move {
+        0% { background-position: 0% 50% }
+        50% { background-position: 100% 50% }
+        100% { background-position: 0% 50% }
+      }
+      .animate-gradient {
+        background-size: 200% 200%;
+        animation: gradient-move 5s ease-in-out infinite;
+      }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script>
+      // Parallax overlay effect (subtle darkening and movement)
+      gsap.to("#parallax-overlay", {
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        },
+        background: "rgba(30,41,59,0.25)",
+        y: 120,
+        opacity: 0.4
+      });
+
+      // GSAP text effect: scale, fade, and move as you scroll
+      gsap.to("#hero-title", {
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        },
+        y: 120,
+        scale: 1.25,
+        opacity: 0.15,
+        ease: "power2.out"
+      });
+
+      // GSAP subtitle effect: fade and move up
+      gsap.to("#hero-sub", {
+        scrollTrigger: {
+          trigger: "#home",
+          start: "top top",
+          end: "bottom top",
+          scrub: true
+        },
+        y: 60,
+        opacity: 0,
+        ease: "power2.out"
+      });
+    </script>
+
+
+  </main>
+
+  <section id="blog">
+    <h1 class="text-center font-bold mt-10 text-4xl">Blog</h1>
+    <div class="flex flex-wrap justify-center gap-6 mt-8">
+      <!-- Card 1 -->
+      <a href="#" class="group relative block w-full sm:w-72 md:w-80 h-105">
+        <span class="absolute inset-0 border-2 border-dashed border-black rounded-lg"></span>
+        <div
+          class="relative flex flex-col h-full border-2 border-black bg-white rounded-lg overflow-hidden transition-transform group-hover:-translate-x-5 group-hover:-translate-y-5">
+          <img src="./images/card1.jpg" alt="Travel" class="h-32 w-full object-cover">
+          <div class="p-4 flex-1 transition-opacity group-hover:absolute group-hover:opacity-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-8" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h2 class="mt-2 text-lg font-medium">Engineer Who Quit His Job to Climb Mount Everest</h2>
+            <h2>By Shivya Nath</h2>
+          </div>
+          <div class="absolute p-4 opacity-0 transition-opacity group-hover:relative group-hover:opacity-100">
+            <h3 class="mt-2 text-lg font-medium">The journey from software engineering to mountain climbing</h3>
+            <p class="mt-2 text-sm">
+              I first saw a photo of Kuntal back in 2017. There he stood, proud, buff and haggard, on Island Peak in the
+              Everest region in Nepal, holding a Facebook-style plaque that caught my eye.
+            <p class="mt-4 font-bold">Read more</p>
+          </div>
+        </div>
+      </a>
+      <!-- Card 2 -->
+      <a href="#" class="group relative block w-full sm:w-72 md:w-80 h-105">
+        <span class="absolute inset-0 border-2 border-dashed border-black rounded-lg"></span>
+        <div
+          class="relative flex flex-col h-full border-2 border-black bg-white rounded-lg overflow-hidden transition-transform group-hover:-translate-x-5 group-hover:-translate-y-5">
+          <img src="/images/card2.jpg" alt="Travel" class="h-32 w-full object-cover">
+          <div class="p-4 flex-1 transition-opacity group-hover:absolute group-hover:opacity-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-8" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h2 class="mt-2 text-lg font-medium">How To Visit Wae Rebo Village In Flores, Indonesia</h2>
+            <h2>by David & Intan </h2>
+          </div>
+          <div class="absolute p-4 opacity-0 transition-opacity group-hover:relative group-hover:opacity-100">
+            <h3 class="mt-2 text-lg font-medium">Explore the mountains</h3>
+            <p class="mt-2 text-sm">
+              Wae Rebo is a nice little traditional village that you can visit by hiking into the mountains of Flores,
+              Indonesia.
+
+              I visited Wae Rebo recently and enjoyed it. It takes some effort to get there, but you can stay a night in
+              one of the huts and it’s a fun and unique experience. The people are friendly, the scenery is wonderful,
+              and the cone-shaped huts are great for photos.
+            </p>
+            <p class="mt-4 font-bold">Read more</p>
+          </div>
+        </div>
+      </a>
+      <!-- Card 3 -->
+      <a href="#" class="group relative block w-full sm:w-72 md:w-80 h-105">
+        <span class="absolute inset-0 border-2 border-dashed border-black rounded-lg"></span>
+        <div
+          class="relative flex flex-col h-full border-2 border-black bg-white rounded-lg overflow-hidden transition-transform group-hover:-translate-x-5 group-hover:-translate-y-5">
+          <img src="./images/card3.jpg" alt="Travel" class="h-32 w-full object-cover">
+          <div class="p-4 flex-1 transition-opacity group-hover:absolute group-hover:opacity-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-8" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h2 class="mt-2 text-lg font-medium">Relax by the sea</h2>
+            <h2>by Lauren Juliff</h2>
+          </div>
+          <div class="absolute p-4 opacity-0 transition-opacity group-hover:relative group-hover:opacity-100">
+            <h3 class="mt-2 text-lg font-medium">My Favourite Beaches After Eight Years of Travel</h3>
+
+            <p class="mt-2 text-sm">
+              I was never really much of a beach person until I started travelling.
+
+              My delicate English skin meant that I could never spend more than an hour in the sun before feeling like I
+              was dying, and I would always make sure to let everyone around me hear all about my suffering.
+
+              It’s two years later and a lot has changed.
+            </p>
+            <p class="mt-4 font-bold">Read more</p>
+          </div>
+        </div>
+      </a>
+    </div>
+    <div class="flex flex-wrap justify-center gap-6 mt-8">
+      <!-- Card 4 -->
+      <a href="#" class="group relative block w-full sm:w-72 md:w-80 h-105">
+        <span class="absolute inset-0 border-2 border-dashed border-black rounded-lg"></span>
+        <div
+          class="relative flex flex-col h-full border-2 border-black bg-white rounded-lg overflow-hidden transition-transform group-hover:-translate-x-5 group-hover:-translate-y-5">
+          <img src="./images/card4.jpg" alt="Travel" class="h-32 w-full object-cover">
+          <div class="p-4 flex-1 transition-opacity group-hover:absolute group-hover:opacity-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-8" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h2 class="mt-2 text-lg font-medium">About Kolhapuri chappals</h2>
+            <h2>By Mariellen Ward</h2>
+          </div>
+          <div class="absolute p-4 opacity-0 transition-opacity group-hover:relative group-hover:opacity-100">
+            <h3 class="mt-2 text-lg font-medium">About Kolhapuri chappals</h3>
+            <p class="mt-2 text-sm">
+              Kolhapuri chappals are traditional handcrafted leather sandals from Maharashtra, India. Italian design
+              house Prada copied the sandals without acknowledgment and started an movement to protect arts and crafts
+              in India.
+            <p class="mt-4 font-bold">Read more</p>
+          </div>
+        </div>
+      </a>
+      <!-- Card 5 -->
+      <a href="#" class="group relative block w-full sm:w-72 md:w-80 h-105">
+        <span class="absolute inset-0 border-2 border-dashed border-black rounded-lg"></span>
+        <div
+          class="relative flex flex-col h-full border-2 border-black bg-white rounded-lg overflow-hidden transition-transform group-hover:-translate-x-5 group-hover:-translate-y-5">
+          <img src="/images/card5.webp" alt="Travel" class="h-32 w-full object-cover">
+          <div class="p-4 flex-1 transition-opacity group-hover:absolute group-hover:opacity-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-8" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h2 class="mt-2 text-lg font-medium">How To Spend 1 Day In Mongolia</h2>
+            <h2>by David & Intan </h2>
+          </div>
+          <div class="absolute p-4 opacity-0 transition-opacity group-hover:relative group-hover:opacity-100">
+            <h3 class="mt-2 text-lg font-medium">Day Tour For Mongolia</h3>
+            <p class="mt-2 text-sm">
+              If you only have one day in Mongolia, how should you spend it? What are the best things to see and do near
+              Ulaanbaatar?
+
+              I faced this question recently when I had a very short stay in the country after traveling in China. Don’t
+              get me wrong, I wanted to see more of Mongolia, but it’s a big country and you need plenty of time to
+              really do it justice.
+            </p>
+            <p class="mt-4 font-bold">Read more</p>
+          </div>
+        </div>
+      </a>
+      <!-- Card 6 -->
+      <a href="#" class="group relative block w-full sm:w-72 md:w-80 h-105">
+        <span class="absolute inset-0 border-2 border-dashed border-black rounded-lg"></span>
+        <div
+          class="relative flex flex-col h-full border-2 border-black bg-white rounded-lg overflow-hidden transition-transform group-hover:-translate-x-5 group-hover:-translate-y-5">
+          <img src="./images/card6.webp" alt="Travel" class="h-32 w-full object-cover">
+          <div class="p-4 flex-1 transition-opacity group-hover:absolute group-hover:opacity-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-8" fill="none" viewBox="0 0 24 24"
+              stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <h2 class="mt-2 text-lg font-medium">Autumn has arrived, hotels showcase the season at its best</h2>
+            <h2>by Mhairi Mann</h2>
+          </div>
+          <div class="absolute p-4 opacity-0 transition-opacity group-hover:relative group-hover:opacity-100">
+            <h3 class="mt-2 text-lg font-medium">Shoulder season travel yields nourishing rewards</h3>
+
+            <p class="mt-2 text-sm">
+              There is a lot to love about autumn: from ochre leaves underfoot and vermillion views across Europe, the
+              US and Japan, to pleasantly warm climes in Asia, North Africa and the Middle East. Off-season, you’ll find
+              relaxed hikers, surfers and cyclists. Cities grow cooler and calmer, with fewer crowds and more room for
+              spontaneous restaurant reservations.
+            </p>
+            <p class="mt-4 font-bold">Read more</p>
+          </div>
+        </div>
+      </a>
+    </div>
+
+  </section>
+  <!-- destination -->
+  <section id="destination">
+    <h1 class="text-center font-bold mt-10 text-4xl text-shadow-lg">Destinations</h1>
+
+    <div id="default-carousel" class="relative w-full mt-10 p-5" data-carousel="slide">
+      <!-- Carousel wrapper -->
+      <div class="relative h-56 overflow-hidden rounded-lg md:h-130">
+        <!-- Item 1 -->
+        <div class="duration-700 ease-in-out" data-carousel-item>
+          <img src="./images/couresl1.jpg"
+            class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 2 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="./images/cursel21.jpg"
+            class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 3 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="./images/coursel31.jpg"
+            class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 4 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="./images/coursel3.jpg"
+            class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+        <!-- Item 5 -->
+        <div class="hidden duration-700 ease-in-out" data-carousel-item>
+          <img src="./images/cursel5.jpeg"
+            class="absolute block w-full -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2" alt="...">
+        </div>
+      </div>
+      <!-- Slider indicators -->
+      <div class="absolute z-30 flex -translate-x-1/2 bottom-10 left-1/2 space-x-3 rtl:space-x-reverse">
+        <button type="button" class="w-3 h-3 rounded-full" aria-current="true" aria-label="Slide 1"
+          data-carousel-slide-to="0"></button>
+        <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 2"
+          data-carousel-slide-to="1"></button>
+        <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 3"
+          data-carousel-slide-to="2"></button>
+        <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 4"
+          data-carousel-slide-to="3"></button>
+        <button type="button" class="w-3 h-3 rounded-full" aria-current="false" aria-label="Slide 5"
+          data-carousel-slide-to="4"></button>
+      </div>
+      
+    </div>
+
+
+    <div id="destinations-list">
+      <a href="https://theworldtravelguy.com/destinations/bali-travel-guide/"
+      class="flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow-lg md:flex-row  hover:bg-gray-200 m-4 ">
+      <img class="object-cover w-full rounded-t-lg  md:h-auto md:w-130 md:rounded-none md:rounded-s-lg pl-2 "
+        src="./images/bali.cms" alt="">
+      <div class="flex flex-col justify-between p-19 leading-normal">
+        <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 ">Bali</h5>
+        <p class="mb-3 font-normal ">Bali is a great destination for luxury seekers and budget travelers alike. There's
+        something for everyone on this island in Indonesia.
+
+        Adventure lovers in Bali will have easy access to waterfalls, jungles, cliffs, volcanoes, and more. Or, if
+        you're the more laid back type, Bali has beaches, temples, and rice terraces for you, along with an endless
+        supply of good restaurants and massages.</p>
+      </div>
+
+      <!-- From Uiverse.io by yaroslavas2001 -->
+      <button class="btn p-5">
+        <div class="wrapper">
+        <p class="text">know more</p>
+
+        <div class="flower flower1">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower2">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower3">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower4">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower5">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower6">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        </div>
+      </button>
+      </a>
+      <a href="https://theworldtravelguy.com/destinations/india-travel-guide/"
+      class="flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow-lg md:flex-row  hover:bg-gray-200 m-4">
+      <img class="object-cover w-full rounded-t-lg  md:h-auto md:w-130 md:rounded-none md:rounded-s-lg pl-2 "
+        src="./images/india.webp" alt="">
+      <div class="flex flex-col justify-between p-19 leading-normal">
+        <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 ">India</h5>
+        <p class="mb-3 font-normal ">India is a big culture shock. It may be hard to look past the overpopulation,
+        traffic, and poverty when you first get here, but India does have some amazing architecture and natural
+        sights, with famous landmarks like the Taj Mahal in Agra, and snow capped mountains in the Himalayas.
+
+        The Golden Triangle of India is a popular tourist circuit that goes through Delhi, Agra and Jaipur. There are
+        a lot of historical buildings in this area, but the main draw is the incredible white marble Taj Mahal. This
+        famous world monument is a masterpiece and it should be on every traveler's bucket list</p>
+      </div>
+
+      <!-- From Uiverse.io by yaroslavas2001 -->
+      <button class="btn p-5">
+        <div class="wrapper">
+        <p class="text">know more</p>
+
+        <div class="flower flower1">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower2">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower3">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower4">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower5">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower6">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        </div>
+      </button>
+      </a>
+      <a href="https://theworldtravelguy.com/category/destinations/africa/morocco/"
+      class="flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow-lg md:flex-row  hover:bg-gray-200 m-4 ">
+      <img class="object-cover w-full rounded-t-lg  md:h-auto md:w-130 md:rounded-none md:rounded-s-lg pl-2 "
+        src="./images/Morocco.webp" alt="">
+      <div class="flex flex-col justify-between p-19 leading-normal">
+        <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 ">Morocco</h5>
+        <p class="mb-3 font-normal ">Bali is a great destination for luxury seekers and budget travelers alike. There's
+        something for everyone on this island in Indonesia.
+
+        Adventure lovers in Bali will have easy access to waterfalls, jungles, cliffs, volcanoes, and more. Or, if
+        you're the more laid back type, Bali has beaches, temples, and rice terraces for you, along with an endless
+        supply of good restaurants and massages.</p>
+      </div>
+
+      <!-- From Uiverse.io by yaroslavas2001 -->
+      <button class="btn p-5">
+        <div class="wrapper">
+        <p class="text">know more</p>
+
+        <div class="flower flower1">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower2">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower3">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower4">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower5">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower6">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        </div>
+      </button>
+      </a>
+      <a href="https://theworldtravelguy.com/destinations/japan-travel-guide/"
+      class="flex flex-col items-center bg-white border border-gray-200 rounded-lg shadow-lg md:flex-row  hover:bg-gray-200 m-4">
+      <img class="object-cover w-full rounded-t-lg  md:h-auto md:w-130 md:rounded-none md:rounded-s-lg pl-2 "
+        src="./images/japan.jpg" alt="">
+      <div class="flex flex-col justify-between p-19 leading-normal">
+        <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 ">Japan</h5>
+        <p class="mb-3 font-normal ">Japan is an amazing combination of old and new, modern and traditional. You can
+        ride a futuristic bullet train through the city, and visit a medieval Samurai castle in the same day. There is
+        a huge variety of cultural attractions here, both old and new.
+
+        We love traveling in Japan. The transportation is efficient, the people are polite, and the toilets are
+        computerized. Osaka is a smart place to start; it's great for trying street food, shopping for weird and
+        unique souvenirs, visiting Samurai castles, and getting a feel for what Japan is like.</p>
+      </div>
+
+      <!-- From Uiverse.io by yaroslavas2001 -->
+      <button class="btn p-5">
+        <div class="wrapper">
+        <p class="text">know more</p>
+
+        <div class="flower flower1">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower2">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower3">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower4">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower5">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        <div class="flower flower6">
+          <div class="petal one"></div>
+          <div class="petal two"></div>
+          <div class="petal three"></div>
+          <div class="petal four"></div>
+        </div>
+        </div>
+      </button>
+      </a>
+    </div>
+    <script>
+      // Animate each destination card with GSAP as they enter the viewport
+      gsap.utils.toArray("#destinations-list > a").forEach((card, i) => {
+      gsap.from(card, {
+        scrollTrigger: {
+        trigger: card,
+        start: "top 80%",
+        toggleActions: "play none none none"
+        },
+        opacity: 0,
+        y: 60,
+        duration: 0.8,
+        delay: i * 0.15,
+        ease: "power2.out"
+      });
+      });
+
+      // NEW: Animate the images inside each card with a scale and rotate effect
+      gsap.utils.toArray("#destinations-list > a img").forEach((img, i) => {
+      gsap.from(img, {
+        scrollTrigger: {
+        trigger: img,
+        start: "top 85%",
+        toggleActions: "play none none none"
+        },
+        scale: 0.85,
+        rotate: -8 + i * 4,
+        opacity: 0,
+        duration: 1,
+        ease: "back.out(1.7)",
+        delay: 0.2 + i * 0.1
+      });
+      });
+
+      // NEW: Animate the "know more" button with a bounce in effect
+      gsap.utils.toArray("#destinations-list .btn").forEach((btn, i) => {
+      gsap.from(btn, {
+        scrollTrigger: {
+        trigger: btn,
+        start: "top 90%",
+        toggleActions: "play none none none"
+        },
+        y: 40,
+        opacity: 0,
+        scale: 0.7,
+        duration: 0.7,
+        ease: "bounce.out",
+        delay: 0.3 + i * 0.08
+      });
+      });
+    </script>
+
+  </section>
+
+  <section id="about" class="bg-white py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Heading -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900">About Us</h2>
+      <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+        Welcome to our travel blog!  Our mission is to inspire adventurers to explore the world,
+        embrace new cultures, and share authentic experiences. We believe that travel connects us,
+        teaches us, and leaves memories that last a lifetime.
+      </p>
+    </div>
+
+    <!-- Content Grid -->
+    <div class="grid gap-12 lg:grid-cols-2 items-center">
+      <!-- Text -->
+      <div>
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Our Mission</h3>
+        <p class="text-gray-600 mb-6">
+          We aim to uncover hidden gems, share travel tips, and encourage sustainable journeys.
+          Our blog is crafted by passionate travelers who have trekked across mountains, 
+          explored bustling cities, and discovered serene beaches. 
+        </p>
+        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Meet the Team</h3>
+        <p class="text-gray-600">
+          Behind this blog is a team of storytellers, photographers, and explorers who live to 
+          capture the beauty of travel. Together, we bring you guides, stories, and experiences 
+          from around the globe.
+        </p>
+      </div>
+
+      <!-- Images -->
+      <div class="grid grid-cols-2 gap-4">
+        <img src="./images/team.webp" 
+             alt="Travel Team" 
+             class="rounded-2xl shadow-lg object-cover w-full h-48">
+        <img src="./images/experiance.jpg" 
+             alt="Travel Experience" 
+             class="rounded-2xl shadow-lg object-cover w-full h-48">
+        <img src="./images/nature.jpg" 
+             alt="Nature" 
+             class="rounded-2xl shadow-lg object-cover w-full h-48 col-span-2">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="bg-gray-50 py-16">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- Heading -->
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Contact Us</h2>
+      <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">
+        Have questions, suggestions, or feedback? We’d love to hear from you!  
+        Fill out the form or connect with us directly.
+      </p>
+    </div>
+
+    <div class="grid gap-12 lg:grid-cols-2">
+      <!-- Contact Form -->
+      <form action="#" method="POST" class="space-y-6 bg-white p-8 rounded-2xl shadow-lg">
+        <div>
+          <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
+          <input type="text" id="name" name="name" required
+                 class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-3" />
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+          <input type="email" id="email" name="email" required
+                 class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-3" />
+        </div>
+
+        <div>
+          <label for="subject" class="block text-sm font-medium text-gray-700">Subject</label>
+          <input type="text" id="subject" name="subject" required
+                 class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-3" />
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
+          <textarea id="message" name="message" rows="4" required
+                    class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-3"></textarea>
+        </div>
+
+        <button type="submit"
+          class="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 via-blue-600 to-blue-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:from-blue-600 hover:to-blue-800 hover:scale-105 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-300">
+          <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 19.5l19-7-19-7v5l14 2-14 2v5z"/>
+          </svg>
+          <span>Send Message</span>
+        </button>
+      </form>
+
+      <!-- Contact Info -->
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-xl font-semibold text-gray-900">Get in Touch</h3>
+          <p class="mt-2 text-gray-600">We’re always excited to connect with fellow travelers. Reach out via the form or through the details below:</p>
+        </div>
+
+        <div class="space-y-4">
+          <p class="flex items-center text-gray-700">
+            📍 <span class="ml-2">123 Travel Street, kochi City, 686105</span>
+          </p>
+          <p class="flex items-center text-gray-700">
+            ✉️ <span class="ml-2">contact@hikeit.com</span>
+          </p>
+          <p class="flex items-center text-gray-700">
+            ☎️ <span class="ml-2">+91 892736366</span>
+          </p>
+        </div>
+
+        <!-- Social Media -->
+        <div>
+          <h4 class="text-lg font-semibold text-gray-900 mb-3">Follow Us</h4>
+          <div class="flex space-x-6">
+            <!-- Facebook -->
+            <a href="#" class="text-gray-600 hover:text-blue-600">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M22.675 0h-21.35C.597 0 0 .597 0 1.325v21.351C0 23.403.597 
+                         24 1.325 24h11.495v-9.294H9.691v-3.622h3.129V8.413c0-3.1 
+                         1.893-4.788 4.659-4.788 1.325 0 2.464.099 2.796.143v3.24h-1.918
+                         c-1.505 0-1.797.716-1.797 1.766v2.316h3.59l-.467 3.622h-3.123V24h6.127
+                         C23.403 24 24 23.403 24 22.676V1.325C24 .597 23.403 0 22.675 0z"/>
+              </svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="text-gray-600 hover:text-pink-500">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 
+                         16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 
+                         7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 
+                         7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 
+                         16.25 3.5h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 
+                         1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-.88a1.13 1.13 
+                         0 1 1 0 2.26 1.13 1.13 0 0 1 0-2.26z"/>
+              </svg>
+            </a>
+            <!-- Twitter -->
+            <a href="#" class="text-gray-600 hover:text-sky-500">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23 3a10.9 10.9 0 0 1-3.14 
+                         1.53A4.48 4.48 0 0 0 22.4.36a9.14 
+                         9.14 0 0 1-2.88 1.1A4.52 4.52 0 0 
+                         0 16.11 0c-2.63 0-4.77 2.14-4.77 
+                         4.77 0 .37.04.73.12 1.08A12.94 12.94 
+                         0 0 1 1.64.89a4.77 4.77 0 0 0 
+                         -.65 2.4c0 1.66.84 3.14 2.12 
+                         4.01a4.5 4.5 0 0 1-2.17-.6v.06c0 
+                         2.32 1.65 4.25 3.84 4.69a4.52 
+                         4.52 0 0 1-2.16.08c.61 1.91 
+                         2.39 3.3 4.5 3.34A9.06 9.06 0 0 
+                         1 0 19.54 12.8 12.8 0 0 0 6.95 
+                         21c8.36 0 12.93-6.92 12.93-12.93 
+                         0-.2 0-.39-.01-.58A9.22 9.22 0 0 
+                         0 23 3z"/>
+              </svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="text-gray-600 hover:text-red-600">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M23.498 6.186a2.99 2.99 0 0 0-2.105-2.116C19.505 
+                         3.5 12 3.5 12 3.5s-7.505 0-9.393.57A2.99 2.99 0 0 0 
+                         .502 6.186 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 
+                         .502 5.814 2.99 2.99 0 0 0 2.105 2.116C4.495 20.5 
+                         12 20.5 12 20.5s7.505 0 9.393-.57a2.99 2.99 0 0 0 
+                         2.105-2.116A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0 
+                         -.502-5.814zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+</body>
+
+</html>
